@@ -1,6 +1,6 @@
 # devops-templates — Operations Guide
 
-**Applies to:** devops-templates v1.2.2 (contract v1.1)
+**Applies to:** devops-templates v1.3.0 (contract v1.2)
 **Audience:** maintainers of the templates (Josh and agents working in this repo), and
 anyone operating a repo that has adopted them
 **Related:** [README](../README.md) (what each template renders, questions) ·
@@ -75,7 +75,7 @@ flowchart TD
     F --> G{"GATE PASSED?"}
     G -- no --> B
     G -- yes --> H["commit with Handoff block"]
-    H --> I["Josh: git merge --no-ff"]
+    H --> I["push, open PR; Josh merges it<br/>with a merge commit (ruleset: check green)"]
     I --> CI["check.yml --strict green<br/>on the main merge commit"]
     CI --> J{"changes rendering or validation?"}
     J -- no --> K["no release needed"]
@@ -148,9 +148,10 @@ tag alone is not publication verification. Adopting repos' contract answers
 (`.copier-answers.contract.yml`) move with `copier update`, never by hand-editing
 managed answers or governance files to match a new scaffolding pin.
 
-Example: v1.2.2 (2026-11-12, scaffold CI action pins) was published this way from
-merge `d092906`; toolkit v5.1.2 pinned it (merge `27bb909`). The previous release,
-v1.2.1 (2026-10-29), came from merge `cff8759` and was pinned by toolkit v5.1.1.
+Example: v1.3.0 (2026-11-26, git hooks and the `check` job; contract v1.2) was
+published this way from merge `14afa64`; toolkit v5.2.0 pinned it (merge `41f1ae2`).
+Before it, v1.2.2 (2026-11-12, scaffold CI action pins) came from merge `d092906` and
+was pinned by toolkit v5.1.2 (merge `27bb909`).
 
 ---
 
@@ -216,9 +217,16 @@ sequenceDiagram
         T-->>R: diff old→new template applied as 3-way merge
     end
     R->>R: git diff · gate · wt doctor (0 failed)
-    R->>O: handoff
-    O->>R: merge --no-ff
+    R->>O: handoff, PR
+    O->>R: PR merged with a merge commit
 ```
+
+A release that adds a CI job or per-clone settings needs more than the update. For
+v1.3.0 (contract v1.2) each adopting repo also: adds the aggregate `check` job to its
+seeded CI workflow by hand (copy it from this repo's `.github/workflows/check.yml`)
+and runs `.githooks/tests` in its gate; after the merge, sets `core.hooksPath`,
+`merge.ff` and `pull.ff` in each clone (README § Apply it to a repo); and gets a ruleset on
+`main` requiring `check` (C10.4, an owner action in the GitHub settings).
 
 Changing an answer without moving versions:
 
@@ -234,8 +242,8 @@ update turns that into conflict markers.
 ## 6. Downstream consumer: devops-workspace
 
 The devops-workspace toolkit (`djfiend/linux-devops-workspace`, private) is the main
-consumer. It pins one release of this repo (`TEMPLATES_REF`, `v1.2.2` in toolkit
-v5.1.2), renders `project` then `contract` through Copier's Python API in
+consumer. It pins one release of this repo (`TEMPLATES_REF`, `v1.3.0` in toolkit
+v5.2.0), renders `project` then `contract` through Copier's Python API in
 `devops-new`, and updates layers with `devops-update`. Its gate scaffolds every type
 from the pinned tag, so **a release here is not used by new projects until the toolkit
 bumps its pin and passes its gate**.
