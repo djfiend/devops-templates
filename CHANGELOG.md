@@ -3,6 +3,16 @@
 What each release changes for repositories that use the templates. Versions are
 git tags (`vX.Y.Z`, PEP 440).
 
+## Unreleased
+
+- **Scaffold CI** (`project/.github/workflows/check.yml.jinja`, every type):
+  `astral-sh/setup-uv` v10.3.3 → v10.4.0, together with this repo's own CI, so
+  gate step 10 passes (replaces Dependabot PR #12). New projects get it. The CI
+  workflow is seeded, so existing projects keep their copy and their own Dependabot
+  proposes the same bump. v10.4.0 adds an opt-in `require-checksums` input (off by
+  default) and fixes partial PEP 440 `version` specifiers; the templates pin an
+  exact uv version, so behaviour is unchanged.
+
 ## v1.3.0 — 2026-11-26
 
 Minor release: new managed files and a CI job, each inactive until the adopting
