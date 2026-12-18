@@ -5,6 +5,14 @@ git tags (`vX.Y.Z`, PEP 440).
 
 ## Unreleased
 
+- **Claude Code permissions** (`contract`, managed `.claude/settings.json`):
+  `Bash(wt land:*)` joins the `ask` rules. `wt land` (devops-workspace, phase 2
+  WS B) pushes the branch and merges its pull request inside one command, where the
+  `git push` and `git merge` rules can't see it, so Claude Code now asks before
+  every run. Adopting repos get it with `copier update` of the `contract` layer.
+- **Seeded `AGENTS.md`** (`project`, new projects only): `wt land` is listed under
+  Worktrees and under "Ask first".
+
 - **Scaffold CI** (`project/.github/workflows/check.yml.jinja`, every type):
   `astral-sh/setup-uv` v10.3.3 → v10.4.0, together with this repo's own CI, so
   gate step 10 passes (replaces Dependabot PR #12). New projects get it. The CI

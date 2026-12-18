@@ -25,7 +25,7 @@ Try a template on a scratch repo (from this checkout): `copier copy --vcs-ref HE
 
 **Contract check:** `wt doctor` checks this repo against the multi-agent ready contract (exit 1 if a MUST fails).
 
-**Worktrees:** `wt new`, `wt status`, `wt rm` (installed with `devops-workspace`).
+**Worktrees:** `wt new`, `wt status`, `wt land`, `wt rm` (installed with `devops-workspace`).
 
 ## Conventions
 
@@ -62,7 +62,7 @@ The git hooks cover commits in the main checkout, the ruleset covers what reache
 
 | Do without asking | Ask first | Never |
 |---|---|---|
-| Read anything; edit on your own topic branch in your own worktree; run the gate, tests, `wt status` and `wt doctor`; checkpoint commits | Push; merge to `main`; tag or release; edit agent instruction or permission files (`AGENTS.md`, redirects, `.claude/`, `.gemini/`, `.wtconfig`); add a top-level directory; delete or move files; `wt rm`; anything touching a host | Commit secrets; force-push; rewrite shared history; `git branch -D`; `reset --hard` / `clean -f` over others' work; `git worktree prune` from another environment; edit outside the declared scope |
+| Read anything; edit on your own topic branch in your own worktree; run the gate, tests, `wt status` and `wt doctor`; checkpoint commits | Push; merge to `main`; tag or release; edit agent instruction or permission files (`AGENTS.md`, redirects, `.claude/`, `.gemini/`, `.wtconfig`); add a top-level directory; delete or move files; `wt land`; `wt rm`; anything touching a host | Commit secrets; force-push; rewrite shared history; `git branch -D`; `reset --hard` / `clean -f` over others' work; `git worktree prune` from another environment; edit outside the declared scope |
 
 ## When you finish
 
