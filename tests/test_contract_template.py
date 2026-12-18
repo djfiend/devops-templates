@@ -108,6 +108,8 @@ class ContractTemplate(unittest.TestCase):
         ):
             self.assertIn(rule, perms["deny"])
         self.assertIn("Bash(wt rm:*)", perms["ask"])
+        # wt land pushes and merges inside one command, out of sight of the git push/merge rules.
+        self.assertIn("Bash(wt land:*)", perms["ask"])
         hook = settings["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
         self.assertIn(".claude/hooks/main-checkout-guard.py", hook)
         gem = json.loads((repo / ".gemini/settings.json").read_text())
