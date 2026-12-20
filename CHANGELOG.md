@@ -3,12 +3,13 @@
 What each release changes for repositories that use the templates. Versions are
 git tags (`vX.Y.Z`, PEP 440).
 
-## Unreleased (planned v1.5.0)
+## v1.5.0 — 2026-12-20
 
 Minor release: a new question with a default, so repos that are not the
 maintainer's can render the templates as their own. Nothing changes for existing
 repos: the answer only reaches the seeded `AGENTS.md`, which `copier update`
 never touches; an update just records `owner: Josh` in the answers file.
+The tag goes on the merge of the PR that dated this entry (annotated).
 
 - **New question `owner`** (both templates, default `Josh`): who the repo's agents
   answer to. The seeded `AGENTS.md` names this person where it used to say "Josh":
