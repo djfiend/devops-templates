@@ -45,6 +45,7 @@ CONTRACT_KEYS = {
     "gate",
     "gate_allow",
     "main_edit_allow",
+    "owner",
     "repo_description",
     "repo_name",
     "stale_days",
@@ -151,6 +152,22 @@ class ContractTemplate(unittest.TestCase):
         self.assertEqual(wtconfig(repo, "wt.staleDays"), ["10"])
         perms = json.loads((repo / ".claude/settings.json").read_text())["permissions"]
         self.assertIn("Bash(python3 scripts/library-lint.py:*)", perms["allow"])
+
+    def test_owner_names_who_agents_answer_to(self):
+        repo = self.new_repo("owner-default")
+        self.render(repo)
+        agents = (repo / "AGENTS.md").read_text()
+        self.assertIn("Only Josh's messages", agents)
+        self.assertIn("Cleanup is Josh-initiated", agents)
+        repo = self.new_repo("owner-other")
+        self.render(repo, "owner=Dana")
+        agents = (repo / "AGENTS.md").read_text()
+        self.assertNotIn("Josh", agents)
+        self.assertIn("Only Dana's messages", agents)
+        self.assertIn("by Dana or an integrator Dana started", agents)
+        self.assertIn("<decisions for Dana, or none>", agents)
+        self.assertIn("Cleanup is Dana-initiated: after merge Dana runs", agents)
+        self.assertIn("owner: Dana", (repo / ANSWERS).read_text())
 
     def test_answers_file_has_only_contract_keys(self):
         repo = self.new_repo("answers")

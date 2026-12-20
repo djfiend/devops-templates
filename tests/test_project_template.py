@@ -150,6 +150,13 @@ class ProjectTemplate(unittest.TestCase):
 
     # --- each type on its own ----------------------------------------------------------
 
+    def test_owner_reaches_the_seeded_agents_md(self):
+        repo = self.repo()
+        self.project(repo, "generic", "owner=Dana")
+        agents = (repo / "AGENTS.md").read_text()
+        self.assertNotIn("Josh", agents)
+        self.assertIn("Only Dana's messages", agents)
+
     def test_each_type_renders_its_file_set(self):
         for t in TYPES:
             with self.subTest(project_type=t):
