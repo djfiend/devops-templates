@@ -3,7 +3,15 @@
 What each release changes for repositories that use the templates. Versions are
 git tags (`vX.Y.Z`, PEP 440).
 
-## Unreleased
+## v1.4.0 — 2026-12-17
+
+Minor release: a new Claude Code permission rule in the `contract` layer (phase 2
+WS B, decision B-D5), plus the setup-uv bump in the scaffold CI. Adopting repos
+get the rule with `copier update` of the `contract` layer; devops-workspace
+`v5.3.0` pins this release. This entry was dated after the release: the tag
+(`cab3b12`, PR #14 merge) went out with these notes still under "Unreleased",
+and it is a lightweight tag where earlier tags are annotated. Published tags are
+not replaced, so both stay as they are.
 
 - **Claude Code permissions** (`contract`, managed `.claude/settings.json`):
   `Bash(wt land:*)` joins the `ask` rules. `wt land` (devops-workspace, phase 2
