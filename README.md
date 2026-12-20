@@ -216,6 +216,10 @@ Releases are PEP 440 git tags `vX.Y.Z` on `main` (patch: fix, no answer
 changes; minor: something new with a default; major: adopting repos must act).
 `CHANGELOG.md` lists what each release changes for adopting repos.
 
+## Security
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE). Files rendered into your repository by a template are yours.
