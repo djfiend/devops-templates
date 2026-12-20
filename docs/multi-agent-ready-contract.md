@@ -4,7 +4,9 @@ The standard the `contract` template in this repository implements. Moved here
 from the library (`plans/multi-agent-workflows/`, library `c4c4f07`) on 2026-10-15
 (adoption phase 5, decision Q4), so it is versioned with the files that
 implement it; the library keeps a pointer. History before the move lives in the
-library. Workstream W3 of the [Multi-Agent Workflows project](https://github.com/djfiend/library/blob/main/plans/multi-agent-workflows/README.md),
+library (the owner's private rules repo, `djfiend/library`; it is not needed to use
+this contract or the templates). Workstream W3 of the Multi-Agent Workflows project
+(`plans/multi-agent-workflows/README.md` in the library),
 covering backlog items 3, 9 and 13, plus the contract half of items 4, 8 and 10.
 
 This is the minimum any repo under `~/devops/dev` must meet before agents
@@ -17,7 +19,7 @@ its own contract.
 **Status:** v1.2, stable. `linux-devops-workspace` passed it first (phase 2–4)
 and the library is the second repo (Rule 9). The adoption decisions it relies
 on (D1–D7) are recorded in the library's
-[`linux-devops-workspace-adoption-plan.md`](https://github.com/djfiend/library/blob/main/plans/multi-agent-workflows/linux-devops-workspace-adoption-plan.md#decisions).
+`plans/multi-agent-workflows/linux-devops-workspace-adoption-plan.md` § Decisions.
 Changes to this document go through this repository like any template change
 (topic branch, gate, release tag).
 Editorial correction 2026-10-23 (C10.1, C10.2; library audit 2026-10-19): the

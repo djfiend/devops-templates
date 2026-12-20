@@ -1,6 +1,8 @@
 # devops-templates
 
-[Copier](https://copier.readthedocs.io/) templates for Josh's repositories.
+[Copier](https://copier.readthedocs.io/) templates for repositories that several
+coding agents work in. Built for the maintainer's own repos; set `owner` to the
+person your repo's agents answer to.
 One repository, several templates: the `template` question picks the
 subdirectory that is rendered, and each template keeps its own answers file
 (`.copier-answers.<template>.yml`), so templates layer on one repo.
@@ -53,6 +55,7 @@ checks they still meet the contract.
 |---|---|---|
 | `repo_name` | the directory name | seeded `AGENTS.md` |
 | `repo_description` | empty (TODO) | seeded `AGENTS.md` § What this repo is |
+| `owner` | `Josh` | seeded `AGENTS.md`: whose messages carry authority, who merges, who approves cleanup |
 | `base` | `main` | `wt.base` |
 | `gate` | `scripts/check.sh` | `wt.gate`, an allow rule, `AGENTS.md` § Commands |
 | `gate_allow` | the gate up to its first option | allow rule `Bash(<gate_allow>:*)` |
@@ -146,6 +149,7 @@ copier copy --vcs-ref vX.Y.Z -d template=contract https://github.com/djfiend/dev
 | `repo_name` | the directory name; must be kebab-case | README, AGENTS, package / image / tfvars names |
 | `repo_description` | empty (TODO) | README, AGENTS § What this repo is, `pyproject.toml` |
 | `python_min` (python, docker) | `3.10` | `requires-python`, ruff `target-version`, CI matrix floor |
+| `owner` | `Josh` | AGENTS: whose messages carry authority, who merges, who approves cleanup |
 | `base`, `stale_days` | `main`, `7` | CI branch filter; AGENTS § Multi-agent operation |
 
 Python projects derive the package import name by replacing hyphens with
@@ -215,6 +219,10 @@ repos receive it. Shared Jinja partials live in `includes/`.
 Releases are PEP 440 git tags `vX.Y.Z` on `main` (patch: fix, no answer
 changes; minor: something new with a default; major: adopting repos must act).
 `CHANGELOG.md` lists what each release changes for adopting repos.
+
+## Security
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## License
 

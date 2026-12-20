@@ -1,4 +1,4 @@
-# devops-templates — Copier templates for Josh's repositories (adoption plan D2, D7).
+# devops-templates — Copier templates for multi-agent-ready repositories (adoption plan D2, D7).
 #
 # One repository, several templates: `template` picks the subdirectory that is rendered,
 # and each template keeps its own answers file, so templates layer on one repo:
@@ -114,6 +114,14 @@ base:
   help: The one integration (base) branch, wt.base (contract C2.1)
   default: main
   validator: "{% if not base or ' ' in base %}One branch name, no spaces{% endif %}"
+
+owner:
+  type: str
+  help: >-
+    Who the repo's agents answer to — named in the seeded AGENTS.md as the person whose
+    messages carry authority, who merges or starts the integrator, and who approves cleanup
+  default: Josh
+  validator: "{% if not owner or not owner.strip() %}Required{% endif %}"
 
 stale_days:
   type: int

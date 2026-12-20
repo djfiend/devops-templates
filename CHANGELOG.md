@@ -3,6 +3,25 @@
 What each release changes for repositories that use the templates. Versions are
 git tags (`vX.Y.Z`, PEP 440).
 
+## Unreleased (planned v1.5.0)
+
+Minor release: a new question with a default, so repos that are not the
+maintainer's can render the templates as their own. Nothing changes for existing
+repos: the answer only reaches the seeded `AGENTS.md`, which `copier update`
+never touches; an update just records `owner: Josh` in the answers file.
+
+- **New question `owner`** (both templates, default `Josh`): who the repo's agents
+  answer to. The seeded `AGENTS.md` names this person where it used to say "Josh":
+  whose messages carry authority, who merges (or starts the integrator), whose
+  decisions go under the handoff's `open-questions`, and who initiates cleanup.
+  The merge and cleanup lines repeat the name instead of "he", so they read right
+  for any owner; with the default the only difference from v1.4.0 is that wording.
+  Pass `-d owner=<name>` to Copier (or answer the prompt).
+- **Docs** (no rendered change): `SECURITY.md` (private vulnerability reporting),
+  README and `docs/operations.md` updated now that the repo and the
+  devops-workspace toolkit are public; the contract no longer links into the
+  maintainer's private library.
+
 ## v1.4.0 — 2026-12-17
 
 Minor release: a new Claude Code permission rule in the `contract` layer (phase 2

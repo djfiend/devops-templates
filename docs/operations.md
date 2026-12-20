@@ -115,7 +115,7 @@ To publish a reviewed release `vX.Y.Z`, Josh works from the main checkout. Run e
 verification separately and resolve any mismatch before the publication commands:
 
 ```bash
-cd /home/jjohnson/devops/dev/projects/devops-templates
+cd ~/devops/dev/projects/devops-templates   # your main checkout
 git status --short
 git branch --show-current
 git log -1 --oneline
@@ -184,8 +184,8 @@ flowchart LR
 | One type, keep output | `scripts/scaffold-gates.sh --keep python` | prints where the scaffold is |
 
 `wt doctor` checks in step 8 run only where `wt` (devops-workspace) is installed —
-mmisadmin02 — not in CI, because the toolkit is a private repo. Run the gate on
-mmisadmin02 before release so those checks are exercised.
+the owner's workstation, not CI, which does not install the toolkit. Run the gate
+on a machine with `wt` before release so those checks are exercised.
 
 The CI binary pins (bats, terraform, tflint) must match the ones in
 `project/.github/workflows/check.yml.jinja`, so scaffolds and this repo test with the
@@ -241,7 +241,7 @@ update turns that into conflict markers.
 
 ## 6. Downstream consumer: devops-workspace
 
-The devops-workspace toolkit (`djfiend/linux-devops-workspace`, private) is the main
+The devops-workspace toolkit ([`djfiend/linux-devops-workspace`](https://github.com/djfiend/linux-devops-workspace)) is the main
 consumer. It pins one release of this repo (`TEMPLATES_REF`, `v1.3.0` in toolkit
 v5.2.0), renders `project` then `contract` through Copier's Python API in
 `devops-new`, and updates layers with `devops-update`. Its gate scaffolds every type
@@ -258,7 +258,7 @@ What that means when you release here:
 | New `wt` command referenced in `.claude/settings.json` | the command must exist in `wt` first |
 
 The full cross-repo picture (context diagram, version matrix, change propagation) is
-in the toolkit's `docs/system-integration.md` (private repo).
+in the toolkit's [`docs/system-integration.md`](https://github.com/djfiend/linux-devops-workspace/blob/main/docs/system-integration.md).
 
 ---
 
